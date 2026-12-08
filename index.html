@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aya | Cybersecurity Engineering Student</title>
-<meta name="description" content="Portfolio of Aya, cybersecurity engineering student at ENSIAS: application security, honeypots, security monitoring (Blue Team) and intrusion detection.">
+<meta name="description" content="Portfolio of Aya, cybersecurity engineering student at ENSIAS: application security, honeypots, security monitoring (Blue Team), PAM and intrusion detection.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -27,6 +27,7 @@ header.bar{position:sticky;top:0;z-index:5;background:rgba(246,241,252,.94);back
 .hero{padding:3rem 0 2.5rem;display:grid;gap:2rem;grid-template-columns:1fr 1.1fr;align-items:center}
 .hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.02;font-weight:800;margin:0 0 1rem;letter-spacing:-.02em}
 .hero p{max-width:34ch;font-size:1.2rem;margin:0 0 1.2rem}
+.hero p.focus{font:700 .85rem var(--mono);color:var(--blue);max-width:none;letter-spacing:.02em}
 .btns{display:flex;gap:.7rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.65rem 1.2rem;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
 .btn.main{background:var(--ink);color:#fff}
@@ -53,6 +54,9 @@ h2{font-size:1.9rem;line-height:1.15;margin:0 0 .4rem;letter-spacing:-.01em}
 .card p{margin:.2rem 0 .6rem}
 .card h3 small{font:600 .75rem var(--mono);color:var(--blue);white-space:nowrap}
 .card .tools{font:400 .8rem var(--mono);color:var(--muted);margin:0}
+.card .limits{font-size:.92rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.5rem;margin-top:.6rem}
+.card .limits b{color:var(--ink)}
+.card .links{margin:.5rem 0 0;font-size:.9rem}
 .card.dim{opacity:.3}
 .card.hit{border-left-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
 body[data-mode=plain] .tech,body[data-mode=tech] .plain{display:none}
@@ -109,8 +113,9 @@ button.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 <div class="hero">
   <div>
     <h1>Hi, I'm Aya.</h1>
+    <p class="focus">Blue Team · SOC · IAM / PAM · Application security</p>
     <p>I'm a cybersecurity engineering student at ENSIAS. I learn how attackers break into systems so I can help organizations stop them.</p>
-    <p>Looking for a final-year (PFE) internship of up to 5 months, starting February 2027. Not sure what a term means? Switch to <b>Plain English</b> at the top, or tap any skill below.</p>
+    <p>Looking for a final-year (PFE) internship of 5 to 6 months, starting February 2027. Not sure what a term means? Switch to <b>Plain English</b> at the top, or tap any skill below.</p>
     <div class="btns"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#cv">View my CV</a><a class="btn" href="#contact">Get in touch</a></div>
   </div>
   <div class="term" aria-label="Interactive terminal">
@@ -123,49 +128,60 @@ button.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 
 <section id="projects">
   <h2>Projects</h2>
-  <p class="lead">Internships and hands-on projects, from airport application security to honeypots, intrusion detection and security monitoring. Each one shows a different side of security.</p>
+  <p class="lead">Internships and hands-on projects, from airport application security to honeypots, intrusion detection and security monitoring. Each one shows a different side of security, and I state the limits of each.</p>
   <div class="grid">
-    <article class="card" data-skills="SAST/DAST,OWASP Top 10,Threat modeling,SonarQube,Burp Suite,OWASP ZAP,PHPStan,Semgrep,PHP">
+    <article class="card" data-skills="SAST/DAST,OWASP Top 10,Threat modeling,MITRE ATT&CK,SonarQube,Burp Suite,OWASP ZAP,PHPStan,Semgrep,PHP,Web app security testing">
       <h3>Application security internship at ONDA</h3>
-      <p class="plain">At Morocco's airports authority (July to August 2026), I checked the web application behind the airport's Security Management System for weaknesses, on a safe test copy, and told the team which to fix first.</p>
-      <p class="tech">Audited a PHP/MariaDB web application: STRIDE threat modeling, SAST (PHPStan, SonarQube, Semgrep), DAST (Burp Suite, OWASP ZAP), manual validation of findings, OWASP Top 10 risk prioritization and remediation recommendations. Tested on an isolated sandbox with fictitious data.</p>
+      <p class="plain">At Morocco's airports authority (July to August 2026), I checked the web application behind the airport's Security Management System for weaknesses, on a safe test copy with fictitious data, and told the team which to fix first.</p>
+      <p class="tech">Audited a PHP web application (93 routes, 16 controllers): STRIDE threat modeling (27 items analysed), SAST (PHPStan, SonarQube, Semgrep), DAST (OWASP ZAP, Burp Suite), manual validation of every finding, 26 findings in total. Findings categorized with the OWASP Top 10, severity based on exploitability, impact and business context, then remediation recommendations. Tested on an isolated copy with fictitious data.</p>
       <p class="tools">STRIDE · SAST · DAST · Burp · ZAP</p>
+      <p class="limits"><b>Limits &amp; lesson:</b> audit and recommendations only (fixes are the developers' job); test copy, not production. Several scanner alerts turned out to be false positives, which is why I validate by hand.</p>
     </article>
     <article class="card" data-skills="Bastion host,Bash">
       <h3>Secure access gateway at TGR</h3>
-      <p class="plain">At Morocco's national treasury (internship), I compared access-control products and set up one tightly controlled doorway that administrators use to reach internal servers, instead of connecting to each one directly.</p>
-      <p class="tech">Benchmarked PAM solutions, deployed Apache Guacamole as a secure administration bastion, and wrote MyBastion, an internal Bash tool: SSH bastion with password + TOTP authentication, role-based menus, ACL checks, replayable session recordings and audit logs.</p>
-      <p class="tools">PAM · Apache Guacamole · Bash</p>
+      <p class="plain">At Morocco's national treasury (internship), I compared access-control products, then set up one tightly controlled doorway that administrators use to reach internal servers, instead of connecting to each one directly. I also built my own small version.</p>
+      <p class="tech">Benchmarked PAM solutions (Wallix, BeyondTrust, Apache Guacamole), deployed Apache Guacamole as an administration gateway, and wrote MyBastion, a Bash prototype: SSH bastion with password + TOTP MFA (Google Authenticator via PAM), role-based menus driven by Linux groups (Admins, Auditors, Users), session recording with <code>script</code>, and three log sources (system, application, session).</p>
+      <p class="tools">PAM · Apache Guacamole · Bash · TOTP</p>
+      <p class="limits"><b>Limits &amp; lesson:</b> Guacamole is an access gateway, not a full PAM (no vault, no password rotation). MyBastion is a teaching prototype: recordings would need protected, centralised storage.</p>
     </article>
     <article class="card" data-skills="SOC and Blue Team">
       <h3>Open-source SOC: Blue Team &amp; monitoring <small>(in progress)</small></h3>
       <p class="plain">My current project: comparing free, open-source tools that watch an organization's systems for signs of an attack, the way a security operations center (SOC) does. It looks at how well each one monitors, collects logs in one place and spots threats.</p>
-      <p class="tech">Ongoing comparative study of open-source SOC solutions covering security monitoring, centralized log management and threat detection (Blue Team).</p>
-      <p class="tools">SOC · Blue Team · Monitoring</p>
+      <p class="tech">Ongoing theoretical comparative study of 4 to 5 open-source SOC solutions: architecture, detection and correlation capabilities, alerting, integrations, scalability, resource requirements and cost.</p>
+      <p class="tools">SOC · Blue Team · SIEM · Monitoring</p>
     </article>
-    <article class="card" data-skills="Random Forest,Intrusion detection">
+    <article class="card" data-skills="Random Forest,Intrusion detection,AWS,Scikit-Learn and NumPy">
       <h3>Cloud VM security analysis</h3>
-      <p class="plain">I simulated attacks against virtual machines in the cloud and trained a model on a public dataset to recognize intrusions automatically.</p>
-      <p class="tech">Simulated attacks on cloud VMs, then trained and evaluated a Random Forest on the CICIDS2017 dataset (precision, recall, F1) for intrusion detection. Wazuh/Kibana integration designed as a next step.</p>
-      <p class="tools">Random Forest · CICIDS2017</p>
+      <p class="plain">Two parts: I simulated common attacks against a virtual machine in the cloud to understand them, and separately trained a model on a public dataset to recognize intrusions automatically.</p>
+      <p class="tech">Part 1: three attack simulations (SSH brute force, MITM, DDoS) against an Ubuntu VM on AWS EC2, with defenses for each. Part 2: Random Forest trained and evaluated on the public CICIDS2017 dataset (cleaning, train/test split, precision, recall, F1, confusion matrix). Real-time monitoring with Wazuh/Kibana was envisioned, not implemented.</p>
+      <p class="tools">AWS EC2 · Random Forest · CICIDS2017</p>
+      <p class="limits"><b>Limits &amp; lesson:</b> the model is trained on the dataset, not on my simulations; offline evaluation only; CICIDS2017 is old and imbalanced.</p>
     </article>
-    <article class="card" data-skills="Honeypots,ELK Stack,VirtualBox,Kali Linux,Nmap">
+    <article class="card" data-skills="Honeypots,ELK Stack,VirtualBox,Kali Linux,Nmap,Random Forest,Intrusion detection">
       <h3>Honeypot lab</h3>
       <p class="plain">I built decoy systems that look like real, vulnerable servers. When simulated attackers try to break in, they record what the attackers do, and I study it in a dashboard.</p>
-      <p class="tech">Deployed Cowrie and Dionaea honeypots on an isolated virtual network (honeypot, Kali attacker and ELK supervision VMs), simulated attacks with Nmap, Hydra and Metasploit, and analyzed the logs in Kibana with GeoIP enrichment.</p>
-      <p class="tools">Cowrie · Dionaea · ELK · Kali</p>
+      <p class="tech">Deployed Cowrie and Dionaea honeypots on an isolated virtual network (honeypot, Kali attacker and ELK VMs), simulated attacks with Nmap, Hydra and Metasploit, normalised logs with Logstash into Elasticsearch, and analysed them in Kibana with GeoIP enrichment. Experimented with two ML models: Random Forest (supervised) and Isolation Forest (anomaly detection).</p>
+      <p class="tools">Cowrie · Dionaea · ELK · Kali · ML</p>
+      <p class="limits"><b>Limits &amp; lesson:</b> controlled lab, no real attacker traffic. My first model scored 100%, which I traced to label leakage (labels built from the same keywords the model used). A perfect score is a warning sign, not a result.</p>
     </article>
     <article class="card" data-skills="YARA,Python,CI/CD">
       <h3>OWASP Juice Shop: YARA code scanner</h3>
-      <p class="plain">Juice Shop is a deliberately vulnerable web shop used for training. In a team project, we built rules and a scanner that flag risky code, and a pipeline that runs these checks automatically.</p>
-      <p class="tech">Team project (DevSecOps approach): I wrote the YARA rules and a Python scanner that recursively analyzes the app's code for patterns such as hardcoded secrets, injections and eval(), and the scanner was integrated into a CI/CD pipeline.</p>
-      <p class="tools">YARA · Python · CI/CD</p>
+      <p class="plain">Juice Shop is a deliberately vulnerable web shop used for training. In a team project, we built rules and a scanner that flag risky code, designed to run automatically in a pipeline.</p>
+      <p class="tech">Team project (DevSecOps approach): I wrote the YARA rules and a Python scanner that recursively analyses the app's code for four pattern families: hardcoded secrets, <code>eval()</code>, SQL injection and path traversal. The scanner is designed to run in a CI/CD pipeline; the pipeline integration was done by a teammate.</p>
+      <pre class="tech" style="margin:.4rem 0;padding:.6rem;background:var(--mist);border-radius:6px;overflow-x:auto;font:400 .78rem/1.4 var(--mono)">rule Possible_Hardcoded_Secret {
+  strings:
+    $pw = /password\s*=\s*["'][^"']+["']/ nocase
+  condition: any of them
+}</pre>
+      <p class="tools">YARA · Python · DevSecOps</p>
+      <p class="limits"><b>Limits &amp; lesson:</b> pattern matching only: a match is a clue, not proof, and it cannot follow data flow. A full SAST like Semgrep complements it.</p>
     </article>
     <article class="card" data-skills="Android,Firebase">
       <h3>SafeHer, a secure mobile app</h3>
-      <p class="plain">An Android app built with security from the start: only the right people can access data, and the connection is protected against snooping.</p>
-      <p class="tech">Android development with Firebase, access control, certificate pinning and application-level protections.</p>
-      <p class="tools">Android · Firebase</p>
+      <p class="plain">An Android app built with security from the start: only the right people can access data, and the connection is protected against snooping. It handles very sensitive information, so I assumed the phone itself could not be trusted.</p>
+      <p class="tech">Android + Firebase, defense in depth: Firebase Auth with biometric prompt, server-side Firestore rules (strict per-user ownership on /users, /alerts, /live_locations), TLS with SHA-256 public-key pinning, root/emulator detection, login attempt limiter, secure logging, input validation and R8/ProGuard.</p>
+      <p class="tools">Android · Firebase · Firestore rules · Pinning</p>
+      <p class="limits"><b>Limits &amp; lesson:</b> client-side protections (limiter, root detection) can be bypassed, so real enforcement belongs on the server. Local database encryption was not completed.</p>
     </article>
     <article class="card" data-skills="">
       <h3>Capture-the-flag platform</h3>
@@ -187,8 +203,9 @@ button.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
   <h2>Beyond code</h2>
   <ul class="list">
     <li><b>INSEC, ENSIAS cybersecurity club</b>Contact Manager and conference lead: I organize workshops, talks and events for students.</li>
+    <!-- À CONFIRMER : édition exacte du MCSC -->
     <li><b>Moroccan Cyber Security Camp, 12th edition</b>Led international professional relations for the event.</li>
-    <li><b>Cisco certifications</b>Three CCNA certifications (Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security, and Automation). I am now preparing the Cisco CyberOps Associate certification, which focuses on security operations.</li>
+    <li><b>Cisco Networking Academy (CCNA coursework)</b>Completed the three CCNA courses (Introduction to Networks; Switching, Routing and Wireless Essentials; Enterprise Networking, Security, and Automation). I am now preparing the Cisco CyberOps Associate certification (exam 200-201), which focuses on security operations.</li>
     <li><b>ENSIAS, Rabat</b>Engineering cycle in Cybersecurity, Cloud &amp; Mobile Computing, 2024 to 2027. Languages: Arabic (native), French (fluent), English (fluent), Spanish (basic).</li>
   </ul>
 </section>
@@ -231,14 +248,14 @@ button.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
   </div>
   <dialog id="flag" aria-labelledby="flagtitle">
     <h2 id="flagtitle">🚩 Flag captured!</h2>
-    <p>In capture-the-flag (CTF) competitions, a flag is a secret code hidden in a system, and finding it proves that access was gained. Your attention to detail reflects the mindset that security work requires. I am seeking a final-year (PFE) internship of up to 5 months starting February 2027, and I would welcome the opportunity to discuss how I can contribute to your team.</p>
+    <p>In capture-the-flag (CTF) competitions, a flag is a secret code hidden in a system, and finding it proves that access was gained. Your attention to detail reflects the mindset that security work requires. I am seeking a final-year (PFE) internship of 5 to 6 months starting February 2027, and I would welcome the opportunity to discuss how I can contribute to your team.</p>
     <code id="flagcode">AYA{access_granted_open_to_pfe_2027}</code>
     <div class="btns">
       <a class="btn main" href="#cv" id="flagcv">Get my CV</a>
       <button type="button" class="btn" id="flagcopy">Copy flag</button>
       <a class="btn" href="#contact" id="flaggo">Get in touch</a>
       <button type="button" class="btn" id="flagclose">Close</button>
-</div>
+    </div>
   </dialog>
 </section>
 </main>
@@ -257,26 +274,26 @@ document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{
 /* Skills: name -> plain meaning */
 const SK={
  'Application security':{
-  'Pentesting':'Legally attacking a system to find weaknesses before real attackers do.',
-  'Threat modeling':'Thinking through how an attacker could target a system (STRIDE, MITRE ATT&CK).',
-  'MITRE ATT&CK':'A public catalog of the tactics real attackers use, handy for planning defenses.',
+  'Web app security testing':'Checking a web application for weaknesses, by reading its code and by testing it while it runs, then validating each finding by hand.',
+  'Threat modeling':'Thinking through how an attacker could target a system (STRIDE).',
+  'MITRE ATT&CK':'A public catalog of the tactics real attackers use, handy for planning defenses and building attack scenarios.',
   'SAST/DAST':'Two ways to test an app: reading its code (SAST) or attacking it while it runs (DAST).',
-  'OWASP Top 10':'The industry list of the ten most common web security risks.',
-  'Burp Suite':'A tool that inspects and tests the security of web applications.',
+  'OWASP Top 10':'The industry list of the ten most common web security risks. It categorizes risks; it does not measure severity.',
+  'Burp Suite':'A tool that inspects and replays web requests, useful to test access control by role.',
   'OWASP ZAP':'A free scanner that automatically looks for weaknesses in websites.',
   'SonarQube':'Scans source code for bugs and security weaknesses.',
-  'PHPStan':'Analyzes PHP code to spot bugs before the program even runs.',
+  'PHPStan':'Analyzes PHP code for type and consistency errors before the program even runs.',
   'Semgrep':'Searches source code for risky patterns, like a security-focused find tool.'},
  'Network and Blue Team':{
   'SOC and Blue Team':'A SOC (security operations center) is a team that watches systems around the clock to detect and respond to attacks. The Blue Team is the defending side.',
   'ELK Stack':'A set of tools to collect, search and visualize huge volumes of logs.',
-  'YARA':'Rules that detect suspicious or malicious files by their patterns.',
+  'YARA':'Rules that detect suspicious files or code by their patterns.',
   'Honeypots':'A decoy system that attracts attackers so defenders can study how they work.',
   'Intrusion detection':'Spotting that someone is breaking into a system, by analyzing traffic or logs.',
   'Wireshark':'Lets you see network traffic to investigate what is going on.',
   'Nmap':'Maps a network and shows which services are exposed.',
   'Bastion host':'A single, hardened entry point for reaching sensitive servers.',
-  'CCNA networking':"Cisco-certified knowledge of how networks are built, secured and run."},
+  'CCNA networking':'Coursework from the Cisco Networking Academy (ITN, SRWE, ENSA): how networks are built, segmented, secured and monitored. Not the CCNA exam.'},
  'Programming and scripting':{
   'Python':'A popular programming language, used here for automation and data analysis.',
   'Bash':'Command-line scripting for automating tasks on servers.',
@@ -285,12 +302,12 @@ const SK={
   'PHP':'A language used to build web applications, like the one I audited at ONDA.',
   'SQL':'The language used to query and manage databases.'},
  'Cloud and data':{
-  'AWS':"Amazon's cloud platform for renting servers and services. I work with VPC (private networks), IAM (access rights), EC2 (virtual servers), ALB (load balancing), Auto Scaling and CloudWatch (monitoring).",
+  'AWS':"Amazon's cloud platform for renting servers and services. Lab-level experience with EC2 (virtual servers), VPC (private networks) and IAM (access rights), plus hands-on exercises on ALB (load balancing), Auto Scaling and CloudWatch (monitoring).",
   'Random Forest':'A machine-learning method, used here to detect intrusions.',
   'Scikit-Learn and NumPy':'Python libraries for machine learning and numerical computing.',
   'Oracle 19c':'A professional database system used by many large organizations.'},
  'Design and development':{
-  'CI/CD':'An automatic pipeline that tests and ships code, here with security checks built in.',
+  'CI/CD':'An automatic pipeline that tests and ships code. I wrote the security scanner meant to run in one; a teammate wired it into the pipeline.',
   'Git':'Tracks every change to code so teams can work on it together safely.',
   'UML and Merise':'Diagram methods used to design software and databases before building them.'},
  'Systems and labs':{
@@ -329,7 +346,7 @@ const C={
  about:()=>`Aya, 3rd-year cybersecurity engineering student at ENSIAS (Rabat).\nI audit applications, build honeypots and secure access tools.`,
  whoami:()=>C.about(),
  projects:()=>`1. Application security audit (ONDA)\n2. Secure access gateway (TGR)\n3. Open-source SOC study (in progress)\n4. Cloud VM security analysis\n5. Honeypot lab\n6. Juice Shop YARA scanner\n7. SafeHer mobile app\n8. CTF platform (team project)\n<span class="dim">Scroll down for details.</span> ${sh('go projects')}`,
- skills:()=>`Burp, ZAP, SAST/DAST, ELK, SOC/Blue Team, Python, Bash, AWS, CCNA...\n${sh('go skills')}`,
+ skills:()=>`Burp, ZAP, SAST/DAST, ELK, SOC/Blue Team, Python, Bash, AWS (lab), CCNA coursework...\n${sh('go skills')}`,
  contact:()=>`${sh('go contact')} Email, LinkedIn and GitHub are below.`,
  ls:()=>`about.txt  projects/  skills/  contact.txt  flag.txt`,
  'cat flag.txt':()=>`Permission denied. Only root can read this file.`,
@@ -366,6 +383,7 @@ function loadPdfjs(){
   return pdfReady||(pdfReady=new Promise((ok,ko)=>{
     if(window.pdfjsLib)return ok(window.pdfjsLib);
     const sc=document.createElement('script');sc.src=PDFJS+'pdf.min.js';
+    /* TODO: add sc.integrity='sha384-...' and sc.crossOrigin='anonymous' (hash from cdnjs) */
     sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(pdfjsLib)};
     sc.onerror=()=>{pdfReady=null;ko(new Error('pdfjs'))};
     document.head.append(sc);
